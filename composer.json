@@ -1,0 +1,28 @@
+{
+    "name": "tomorrow/wp-bootstrap",
+    "description": "A WordPress bootstrap for Tomorrow Studio projects using Timber/Twig",
+    "license": "MIT",
+    "type": "library",
+    "keywords": [
+        "wordpress",
+        "timber",
+        "twig"
+    ],
+    "authors": [
+        {
+            "name": "Nick Vaudrey",
+            "email": "nick@tomorrowstudio.co.nz",
+            "homepage": "https://tomorrowstudio.co.nz"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Tomorrow\\": "src/"
+        }
+    },
+    "require": {
+        "php": "^8.0",
+        "timber/timber": "^2.0",
+        "vlucas/phpdotenv": "^5.6"
+    }
+}
