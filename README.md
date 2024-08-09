@@ -51,4 +51,4 @@ Contributions are welcome! If you have an idea for improving this package or fin
 
 ## License
 
-This package is licensed under the [MIT license](LICENSE).
+This package is licensed under the [MIT license](LICENSE)
