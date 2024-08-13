@@ -5,7 +5,7 @@ namespace Tomorrow;
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-final class AdvancedForms {
+class AdvancedForms {
 	public function __construct() {
 		// Prefill form fields from URL parameters.
 		if ( ! empty( $_GET ) ) {
