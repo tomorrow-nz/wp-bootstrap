@@ -5,10 +5,8 @@ namespace Tomorrow;
 // exit if accessed directly
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-class Search
-{
-    public function __construct()
-    {
+class Search {
+    public function __construct() {
         // Bail if ACF is not installed
         if ( ! class_exists( 'acf' ) ) return;
 
