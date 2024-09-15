@@ -5,11 +5,6 @@ namespace Tomorrow;
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-use Tomorrow\AdvancedForms;
-use Tomorrow\TimberSite;
-use Tomorrow\Search;
-use Tomorrow\Scripts;
-
 class Bootstrap {
 
     /**
