@@ -5,15 +5,12 @@ namespace Tomorrow;
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-class Bootstrap {
+class Bootstrap extends TimberSite {
 
     /**
      * Initialise the main bootstrap class.
      */
     public function __construct() {
-
-        // Initialise the main bootstrap class.
-        $site = (new TimberSite);
 
         // Load the advanced forms class.
         AdvancedForms::init();
@@ -28,7 +25,7 @@ class Bootstrap {
     /**
      * Initialise the main bootstrap class.
      */
-    public static function init() {
+    public function init() {
         return new self();
     }
 }
