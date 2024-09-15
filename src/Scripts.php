@@ -37,10 +37,11 @@ class Scripts {
 	}
 
 	public function development_dependencies() {
+		// Enqueue the development scripts.
 		add_action( 'wp_head', [ $this, 'scaffold_dev_server_script' ] );
 		
 		// Ensure the enqueue of the development styles on the login page too.
-		if ( is_login() ) add_action( 'admin_head', [ $this, 'scaffold_dev_server_script' ] );			
+		add_action( 'login_head', [ $this, 'scaffold_dev_server_script' ] );			
 	}
 
 	public function scaffold_dev_server_script() {
