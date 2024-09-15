@@ -54,6 +54,11 @@ class Search {
 
         return $where;
     }
-}
 
-new Search();
+    /**
+     * Initialise the class
+     */
+    public static function init() {
+        new self();
+    }
+}

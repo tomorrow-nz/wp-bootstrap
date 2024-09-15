@@ -31,11 +31,6 @@ class Bootstrap extends Site {
 		add_filter( 'upload_mimes', 					[ $this, 'allow_unfiltered_uploads' ] );
 		add_filter( 'xmlrpc_enabled', 					'__return_false' );
 
-        // Require each adjacent PHP file in the current directory (excluding this file)
-        foreach ( glob( __DIR__ . '/*.php' ) as $file ) {
-            if ( __FILE__ !== $file ) require_once $file;
-        }
-
 		parent::__construct();
 	}
 
@@ -90,7 +85,9 @@ class Bootstrap extends Site {
      * Register google API key for ACF Maps
      */
     public function acf_google_api_key() {
-		if ( function_exists( 'acf_update_setting' ) ) acf_update_setting( 'google_api_key', 'AIzaSyDsFJivZIqBxJRK3ZWHEX3WwFHzzpdNDrY' );
+		if ( function_exists( 'acf_update_setting' ) ) {
+			acf_update_setting( 'google_api_key', 'AIzaSyDsFJivZIqBxJRK3ZWHEX3WwFHzzpdNDrY' );
+		}
     }
 
 	/**

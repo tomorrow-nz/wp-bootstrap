@@ -23,6 +23,11 @@ class AdvancedForms {
 
 		return $value;
 	}
-}
 
-new AdvancedForms();
+	/**
+	 * Initialise the class.
+	 */
+	public static function init() {
+		new self();
+	}
+}

@@ -116,6 +116,11 @@ class Scripts {
 		wp_dequeue_script( 'wp-color-picker' );
 		wp_dequeue_style( 'wp-color-picker' );
 	}
-}
 
-new Scripts();
+	/**
+	 * Initialise the class.
+	 */
+	public static function init() {
+		new self();
+	}
+}
