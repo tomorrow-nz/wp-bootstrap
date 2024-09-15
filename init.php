@@ -33,7 +33,7 @@ class Bootstrap {
     /**
      * Initialise the main bootstrap class.
      */
-    public function init() {
+    public static function init() {
         return new self();
     }
 }
