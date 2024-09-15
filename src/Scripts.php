@@ -10,15 +10,14 @@ class Scripts {
 		// Conditional scripts loading.
 		if ( defined( 'WP_ENV' ) && in_array( WP_ENV, [ 'dev', 'development' ], true ) ) {
 			add_action( 'wp_enqueue_scripts', [ $this, 'development_dependencies' ] );
+			add_action( 'login_enqueue_scripts', [ $this, 'development_dependencies' ] );
 		} else {
 			add_action( 'wp_enqueue_scripts', [ $this, 'production_dependencies' ] );
+			add_action( 'login_enqueue_scripts', [ $this, 'production_dependencies' ] );
 		}
 
 		// Load main JS dependencies used in the WP theme.
 		add_action( 'wp_enqueue_scripts', [ $this, 'initialise_external_dependencies' ] );
-
-		// Initialise the CMS dependencies.
-		add_action( 'login_enqueue_scripts', [ $this, 'initialise_cms_dependencies' ] );
 
 		// Remove WP enqueued theme styles.
 		add_action( 'wp_enqueue_scripts', [ $this, 'remove_global_styles' ] );
@@ -39,6 +38,9 @@ class Scripts {
 
 	public function development_dependencies() {
 		add_action( 'wp_head', [ $this, 'scaffold_dev_server_script' ] );
+		
+		// Ensure the enqueue of the development styles on the login page too.
+		if ( is_login() ) add_action( 'admin_head', [ $this, 'scaffold_dev_server_script' ] );			
 	}
 
 	public function scaffold_dev_server_script() {
@@ -88,10 +90,6 @@ class Scripts {
 				}
 			}
 		}
-	}
-
-	public function initialise_cms_dependencies() {
-		wp_enqueue_style( 'login-style', get_template_directory_uri() . '/src/css/login.css', null, '1.0.0', false );
 	}
 
 	public function remove_global_styles() {
