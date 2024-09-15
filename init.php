@@ -1,21 +1,39 @@
 <?php
 
+namespace Tomorrow;
+
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 use Tomorrow\AdvancedForms;
-use Tomorrow\Bootstrap;
+use Tomorrow\TimberSite;
 use Tomorrow\Search;
 use Tomorrow\Scripts;
 
-// Initialise the main bootstrap class.
-$site = (new Bootstrap);
+class Bootstrap {
 
-// Load the advanced forms class.
-AdvancedForms::init();
+    /**
+     * Initialise the main bootstrap class.
+     */
+    public function __construct() {
 
-// Load the Wordpress search extension class.
-Search::init();
+        // Initialise the main bootstrap class.
+        $site = (new TimberSite);
 
-// Load the scripts init class.
-Scripts::init();
+        // Load the advanced forms class.
+        AdvancedForms::init();
+
+        // Load the Wordpress search extension class.
+        Search::init();
+
+        // Load the scripts init class.
+        Scripts::init();
+    }
+
+    /**
+     * Initialise the main bootstrap class.
+     */
+    public function init() {
+        return new self();
+    }
+}

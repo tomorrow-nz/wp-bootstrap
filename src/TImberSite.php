@@ -13,7 +13,7 @@ Timber::init();
 
 Timber::$dirname = [ 'templates', 'views' ];
 
-class Bootstrap extends Site {
+class TimberSite extends Site {
 	public function __construct() {
         // Check if the .env file exists and load the environment variables from outside the wordpress directory
         if ( file_exists( ABSPATH . '../.env' ) ) {
