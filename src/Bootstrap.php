@@ -22,11 +22,4 @@ class Bootstrap extends TimberSite {
         // Load the scripts init class.
         Scripts::init();
     }
-
-    /**
-     * Initialise the main bootstrap class.
-     */
-    public function init() {
-        return new self();
-    }
 }
