@@ -11,7 +11,8 @@ class Bootstrap extends TimberSite {
      * Initialise the main bootstrap class.
      */
     public function __construct() {
-
+        parent::__construct();
+        
         // Load the advanced forms class.
         AdvancedForms::init();
 
