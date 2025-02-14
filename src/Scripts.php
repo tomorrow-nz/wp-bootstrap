@@ -70,10 +70,12 @@ class Scripts {
 		// Ensure the manifest file was parsed correctly.
 		if ( is_array( $manifest ) ) {
 			// Loop through the manifest array and enqueue the stylesheets.
-			$css = $manifest['src/js/main.css']['file'];
+			$new_version = empty ( $manifest['src/js/main.css']['file'] );
 
 			// Newer vite versions use a CSS array within the main JS file.
-			if ( empty( $css ) ) $css = $manifest['src/js/main.js']['css'][0];
+			( $new_version )
+				? $css = $manifest['src/js/main.js']['css'][0]
+				: $css = $manifest['src/js/main.css']['file'];
 
 			wp_enqueue_style( 'main', get_template_directory_uri() . '/dist/' . $css );
 			wp_enqueue_script( 'main', get_template_directory_uri() . '/dist/' . $manifest['src/js/main.js']['file'], [], '', true );
