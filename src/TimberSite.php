@@ -86,7 +86,7 @@ class TimberSite extends Site {
      */
     public function acf_google_api_key() {
 		if ( function_exists( 'acf_update_setting' ) ) {
-			acf_update_setting( 'google_api_key', 'AIzaSyDsFJivZIqBxJRK3ZWHEX3WwFHzzpdNDrY' );
+			acf_update_setting( 'google_api_key', 'AIzaSyBdpnXLO9VBVdd1zLesVZRCYuFrSLCzk-I' );
 		}
     }
 
