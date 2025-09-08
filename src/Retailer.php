@@ -13,10 +13,15 @@ class Retailer {
 	 */
 	public function __construct() {
 		add_action( 'init', [ $this, 'redirect_retailers_login' ] );
+        add_action( 'init', [ $this, 'create_retailer_role' ] );
 		add_action( 'af/form/editing/post_created', [ $this, 'handle_created_post_meta' ], 10, 3 );
 		add_action( 'af/form/editing/post_updated', [ $this, 'handle_created_post_meta' ], 10, 3 );
 		add_action( 'af/form/editing/post_created', [ $this, 'form_created_post_thumbnail' ], 10, 1 );
 	}
+
+    function create_retailer_role() {
+        add_role( 'retailer', 'Retailer', get_role( 'subscriber' )->capabilities );
+    }
 
 	/** 
 	 * Redirects retailers away from the WP CMS and to the retailer portal
