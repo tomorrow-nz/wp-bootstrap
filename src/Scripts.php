@@ -77,8 +77,8 @@ class Scripts {
 				? $css = $manifest['src/js/main.js']['css'][0]
 				: $css = $manifest['src/js/main.css']['file'];
 
-			wp_enqueue_style( 'main', get_template_directory_uri() . '/dist/' . $css );
-			wp_enqueue_script_module( 'main', get_template_directory_uri() . '/dist/' . $manifest['src/js/main.js']['file'], [], '', true );
+		    wp_enqueue_style( 'main', get_template_directory_uri() . '/dist/' . $css );
+		    wp_enqueue_script_module( 'main', get_template_directory_uri() . '/dist/' . $manifest['src/js/main.js']['file'], [], '', [ 'in_footer' => true ] );
 		}
 	}
 
