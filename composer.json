@@ -1,5 +1,5 @@
 {
-    "name": "tomorrow/wp-bootstrap",
+    "name": "tomorrow/wordpress-bootstrap",
     "description": "A WordPress bootstrap for Tomorrow Studio projects using Timber/Twig",
     "license": "MIT",
     "type": "library",
