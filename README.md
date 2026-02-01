@@ -38,6 +38,21 @@ The package looks for a `.env` file located outside the WordPress directory (one
 
 Custom Twig filters can be added or modified by extending the `add_to_twig()` method.
 
+## Claude Code Skills
+
+This package includes Claude Code skills for automated migration:
+
+- `/bootstrap-migration` - Migrate WordPress/Timber themes to the bootstrap pattern
+- `/timber-migration` - Migrate from Timber 1.x to Timber 2.x
+
+To install the skills in your project:
+
+```bash
+cp -r vendor/tomorrow/wordpress-bootstrap/.claude .claude
+```
+
+Then use `/bootstrap-migration` or `/timber-migration` in Claude Code to run the migrations.
+
 ## Contributing
 
 Contributions are welcome! If you have an idea for improving this package or find a bug, feel free to submit a pull request or open an issue on GitHub.
