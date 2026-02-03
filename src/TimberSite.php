@@ -6,7 +6,7 @@ use Dotenv\Dotenv;
 use Timber\Site;
 use Timber\Timber;
 
-// If accessed directly, exit
+// Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 Timber::init();
@@ -82,11 +82,11 @@ class TimberSite extends Site {
 	}
 
     /**
-     * Register google API key for ACF Maps
+     * Register Google API key for ACF Maps.
      */
     public function acf_google_api_key() {
-		if ( function_exists( 'acf_update_setting' ) ) {
-			acf_update_setting( 'google_api_key', 'AIzaSyBdpnXLO9VBVdd1zLesVZRCYuFrSLCzk-I' );
+		if ( function_exists( 'acf_update_setting' ) && ! empty( $_ENV['GOOGLE_MAPS_API_KEY'] ) ) {
+			acf_update_setting( 'google_api_key', $_ENV['GOOGLE_MAPS_API_KEY'] );
 		}
     }
 
@@ -128,11 +128,11 @@ class TimberSite extends Site {
 	 *
 	 * @link https://twig.symfony.com/doc/2.x/api.html#environment-options
 	 *
-	 * \@param array $options An array of environment options.
+	 * @param array $options An array of environment options.
 	 *
 	 * @return array
 	 */
-	function update_twig_environment_options( $options ) {
+	public function update_twig_environment_options( $options ) {
 	    // $options['autoescape'] = true;
 
 	    return $options;
