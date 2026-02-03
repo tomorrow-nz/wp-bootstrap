@@ -40,14 +40,14 @@ class Retailer {
 	 * If the generated post is an article, assign the article to the event category.
 	 */
 	public function handle_created_post_meta( $post, $form, $args ) {
-		if ( $post->post_type == 'offer' || $post->post_type == 'job' ) {
+		if ( $post->post_type === 'offer' || $post->post_type === 'job' ) {
 			$user = wp_get_current_user();
 			$store = get_user_meta( $user->ID, 'store', true );
 
 			if ( $store ) update_field( 'store', $store, $post );
 		}
 
-		if ( $post->post_type == 'post' ) {
+		if ( $post->post_type === 'post' ) {
 			wp_set_object_terms( $post->ID, [ 6 ], 'category' );
 		}
 	}
