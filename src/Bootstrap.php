@@ -2,34 +2,23 @@
 
 namespace Tomorrow;
 
-// Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 class Bootstrap extends TimberSite {
+	public function __construct() {
+		parent::__construct();
 
-    /**
-     * Initialise the main bootstrap class.
-     */
-    public function __construct() {
-        parent::__construct();
-        
-        // Load the advanced forms class.
-        AdvancedForms::init();
+		AdvancedForms::init();
+		Search::init();
+		Scripts::init();
+	}
 
-        // Load the Wordpress search extension class.
-        Search::init();
+	/**
+	 * Allow the context to be extended by child classes.
+	 */
+	public function add_to_context( $context ) {
+		$context = parent::add_to_context( $context );
 
-        // Load the scripts init class.
-        Scripts::init();
-    }
-
-    /**
-     * Allow the context to be extended by child classes.
-     */
-    public function add_to_context( $context )
-    {
-        $context = parent::add_to_context( $context );
-
-        return $context;
-    }
+		return $context;
+	}
 }
