@@ -47,16 +47,34 @@ Note: The bootstrap already includes `vlucas/phpdotenv` and `timber/timber` - do
 mv includes inc
 ```
 
-### 4. Rename files to PSR-4 conventions
+### 4. Delete the old scripts file
 
-Rename all PHP files in `inc/` to PascalCase:
+**Delete** `scripts.php` (or `includes/scripts.php`) entirely — do NOT rename or convert it to a class.
+
+The bootstrap's `Tomorrow\Scripts` class replaces all legacy script/style loading. It provides:
+- Vite dev server integration (`http://localhost:8080/src/js/main.js`) with automatic fallback to production
+- Production manifest loading from `dist/manifest.json`
+- Emoji, block library, and global style removal
+- Advanced Forms script/style cleanup
+- SEO Framework comment removal
+
+**Do NOT** create a `Scripts.php` class in the theme's `inc/` directory — it shares the `Tomorrow` namespace and will shadow the bootstrap's `Scripts` class, breaking asset loading.
+
+The bootstrap's Scripts class expects the JS entry point at `src/js/main.js` and builds to `dist/`. If the project uses Vite, ensure the entry point matches. If it uses an older build tool (e.g. webpack, Laravel Mix), it will need migrating to Vite separately.
+
+Any theme-specific external dependencies (e.g. Mapbox, Google Maps) should be enqueued from `Site.php`:
+
+```php
+add_action( 'wp_enqueue_scripts', [ $this, 'loadExternalDependencies' ] );
+```
+
+### 5. Rename files to PSR-4 conventions
+
+Rename remaining PHP files in `inc/` to PascalCase:
 - `api.php` → `Api.php`
 - `cms.php` → `Cms.php`
-- `scripts.php` → `Scripts.php`
 
-### 5. Refactor files to classes
-
-**Important:** Do NOT create a `Scripts.php` class in the theme - it will shadow the bootstrap's Scripts class and break manifest loading. Add any custom script loading to Site.php instead.
+### 6. Refactor files to classes
 
 Convert each procedural file to a namespaced class with a static `init()` method:
 
@@ -81,7 +99,7 @@ class ClassName
 }
 ```
 
-### 6. Create Site.php
+### 7. Create Site.php
 
 Create `inc/Site.php` extending `Bootstrap`:
 
@@ -119,7 +137,7 @@ class Site extends Bootstrap
 }
 ```
 
-### 7. Simplify functions.php
+### 8. Simplify functions.php
 
 Replace with minimal bootstrap:
 
@@ -140,7 +158,7 @@ The bootstrap handles:
 - Common Twig filters
 - ACF options context
 
-### 8. Update Timber syntax for v2.x
+### 9. Update Timber syntax for v2.x
 
 Update all template files:
 
@@ -156,20 +174,20 @@ Search for files needing updates:
 grep -rl "TimberPost\|TimberMenu\|get_context" *.php
 ```
 
-### 9. Remove old Timber plugin
+### 10. Remove old Timber plugin
 
 Deactivate and remove/rename `timber-library` plugin:
 ```bash
 mv wp-content/plugins/timber-library wp-content/plugins/timber-library-disabled
 ```
 
-### 10. Run Composer
+### 11. Run Composer
 
 ```bash
 composer update
 ```
 
-### 11. Environment Variables
+### 12. Environment Variables
 
 Create `.env` file one level above the WordPress public directory:
 ```
@@ -181,7 +199,7 @@ Create `.env` file one level above the WordPress public directory:
             └── your-theme/
 ```
 
-### 12. Test
+### 13. Test
 
 Verify the site loads and all functionality works.
 
@@ -189,7 +207,8 @@ Verify the site loads and all functionality works.
 
 - Timber 2.x with Twig
 - Dotenv loading from `ABSPATH . '../.env'`
-- Script/style enqueuing with Vite manifest support
+- Script/style enqueuing via `Tomorrow\Scripts` (Vite dev server + production manifest from `dist/manifest.json`)
+- Emoji, block library, global style, and form script removal
 - Common Twig filters (`random`, `separate_slash`, `theme`)
 - Theme supports (title-tag, post-thumbnails, menus, custom-logo)
 - ACF options loaded to context

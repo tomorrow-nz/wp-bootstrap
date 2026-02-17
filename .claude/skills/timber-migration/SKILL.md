@@ -21,16 +21,18 @@ Timber 2.x introduces significant API changes including:
 
 ### 1. Assess current Timber usage
 
-Search for Timber 1.x patterns in PHP files:
-
-```bash
-grep -rn "TimberPost\|TimberImage\|TimberMenu\|TimberTerm\|TimberUser\|Timber::get_context\|Timber::get_pagination\|new Timber\\Post\|new Timber\\Image" --include="*.php" .
-```
+**IMPORTANT: Check Twig templates first.** Deprecated getter methods in Twig files (like `get_link`, `get_children`) cause silent failures — links render as empty `href=""` with no PHP errors. These are the hardest issues to catch after migration.
 
 Search for deprecated patterns in Twig files:
 
 ```bash
-grep -rn "\.get_link\|\.get_items\|\.get_children\|\.get_field\|\.get_thumbnail\|\.get_terms\|\.get_title" --include="*.twig" .
+grep -rn "\.get_link\|\.get_children\|\.get_field\|\.get_thumbnail\|\.get_terms\|\.get_title\|\.get_content\|\.get_path\|\.get_parent\|\.get_image\|\.get_src\|\.get_preview" --include="*.twig" .
+```
+
+Search for Timber 1.x patterns in PHP files:
+
+```bash
+grep -rn "TimberPost\|TimberImage\|TimberMenu\|TimberTerm\|TimberUser\|Timber::get_context\|Timber::get_pagination\|new Timber\\Post\|new Timber\\Image" --include="*.php" .
 ```
 
 ### 2. PHP File Changes
@@ -98,15 +100,26 @@ $context['posts'] = Timber::get_posts($args);
 $context['pagination'] = $context['posts']->pagination();
 ```
 
+#### ACF Fields
+
+| Timber 1.x | Timber 2.x |
+|------------|------------|
+| `get_field('sections')` | `$post->meta('sections', ['transform_value' => true])` |
+| `get_field('field', $post->ID)` | `$post->meta('field', ['transform_value' => true])` |
+
+**Important:** In Timber 1.x, `get_field()` auto-converted WP_Post objects to TimberPost. In 2.x, you must use `$post->meta()` with `transform_value => true` to get Timber\Post objects back. Without this, relationship fields, flexible content layouts with post/image sub-fields, and post object fields will return raw WP_Post objects — causing `thumbnail.src`, `link`, etc. to silently render as empty strings.
+
 ### 3. Twig File Changes
 
 #### Menu Items
 
 | Timber 1.x | Timber 2.x |
 |------------|------------|
-| `menu.get_items` | `menu.items` |
-| `item.get_link` | `item.url` |
+| `menu.get_items` | `menu.get_items` or `menu.items` (both work) |
+| `item.get_link` | `item.link` or `item.url` (both work) |
 | `item.get_children` | `item.children` |
+
+**Note:** `get_link` returns empty strings in Timber 2.x — this is the most common cause of broken nav links after migration. Always check all Twig files for `get_link` and `get_children` usage.
 
 **Example migration:**
 
@@ -122,11 +135,11 @@ $context['pagination'] = $context['posts']->pagination();
 {% endfor %}
 
 {# After (Timber 2.x) #}
-{% for item in primary_navigation.items %}
-    <a href="{{ item.url }}">{{ item.title }}</a>
+{% for item in primary_navigation.get_items %}
+    <a href="{{ item.link }}">{{ item.title }}</a>
     {% if item.children %}
         {% for child in item.children %}
-            <a href="{{ child.url }}">{{ child.title }}</a>
+            <a href="{{ child.link }}">{{ child.title }}</a>
         {% endfor %}
     {% endif %}
 {% endfor %}
@@ -224,15 +237,20 @@ After migration:
 
 ### Menu items showing empty hrefs
 
-**Cause:** Using `item.get_link` instead of `item.url`
+**Cause:** Using `item.get_link` instead of `item.link` (or `item.url`). This is the most common issue after migration — `get_link` silently returns empty strings with no PHP errors, so links render as `href=""`.
 
-**Fix:** Replace all `item.get_link` with `item.url` in Twig files
+**Fix:** Search ALL Twig files for `get_link` and replace with `link`:
+```bash
+grep -rn "\.get_link\|\.get_children" --include="*.twig" .
+```
 
-### Navigation not rendering
+Also check partials like mobile menus, footer navs, and menu overlays — these are easy to miss.
 
-**Cause:** Using `menu.get_items` instead of `menu.items`
+### Navigation children not rendering
 
-**Fix:** Replace `primary_navigation.get_items` with `primary_navigation.items`
+**Cause:** Using `item.get_children` instead of `item.children`
+
+**Fix:** Replace all `item.get_children` with `item.children` in Twig files
 
 ### Posts not loading
 
@@ -251,6 +269,31 @@ After migration:
 **Cause:** Using legacy class aliases that are removed in Timber 2.x
 
 **Fix:** Replace `TimberPost` with `Timber::get_post()`
+
+### ACF flexible content / relationship fields returning raw data
+
+**Cause:** In Timber 1.x, `get_field()` automatically converted WP_Post objects to TimberPost objects. In Timber 2.x, `get_field()` returns raw WP_Post objects for relationship, post_object, and flexible content fields. This causes `post.thumbnail.src`, `post.link`, and other Timber properties to silently return empty values.
+
+**Symptoms:**
+- `{{ post.thumbnail.src }}` renders as empty `src=""`
+- Slider/gallery images don't load
+- Related post links are empty
+- Any ACF field that references posts/images returns raw data instead of Timber objects
+
+**Fix:** Replace `get_field()` with `$post->meta()` using the `transform_value` option:
+
+```php
+// Before (Timber 1.x) — returns Timber objects automatically
+$sections = get_field( 'sections' );
+
+// After (Timber 2.x) — must explicitly request transformation
+$sections = $post->meta( 'sections', [ 'transform_value' => true ] );
+```
+
+Search for `get_field` usage in PHP template files that feed data into Twig:
+```bash
+grep -rn "get_field\|->meta(" --include="*.php" page.php single.php index.php taxonomy.php category.php
+```
 
 ## Reference
 
