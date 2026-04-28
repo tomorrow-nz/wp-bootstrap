@@ -6,6 +6,7 @@ A Composer package that extends Timber/Twig for WordPress theme development with
 
 - `/bootstrap-migration` - Migrate WordPress/Timber themes to the bootstrap pattern
 - `/timber-migration` - Migrate from Timber 1.x to Timber 2.x
+- `/section-from-figma` - End-to-end workflow for Figma → ACF flexible-content layout → twig section scaffold
 
 ### Installing Skills
 
@@ -22,6 +23,7 @@ Or add to your project's CLAUDE.md:
 
 - `/bootstrap-migration` - Migrate WordPress/Timber themes to the bootstrap pattern
 - `/timber-migration` - Migrate from Timber 1.x to Timber 2.x
+- `/section-from-figma` - End-to-end workflow for Figma → ACF flexible-content layout → twig section scaffold
 ```
 
 ## Package Structure
