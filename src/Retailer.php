@@ -49,7 +49,14 @@ class Retailer {
 		set_post_thumbnail( $post->ID, $image_id );
 	}
 
+	/**
+	 * Start the retailer portal on sites with ENABLE_MERCHANT=true in their .env.
+	 */
 	public static function init() {
+		if ( ! filter_var( $_ENV['ENABLE_MERCHANT'] ?? false, FILTER_VALIDATE_BOOLEAN ) ) {
+			return;
+		}
+
 		new self();
 	}
 }

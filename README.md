@@ -34,6 +34,16 @@ While the `Tomorrow\Bootstrap` package works out-of-the-box, you can customize i
 
 The package looks for a `.env` file located outside the WordPress directory (one level above `ABSPATH`). If found, it loads the environment variables automatically. Use $_ENV to access these variables in your theme.
 
+### Retailer Portal
+
+Shopping centre sites call `Retailer::init()` in their `Site` class for the retailer role, the portal redirect, and linking offers and jobs to a store. It does nothing unless the site's `.env` has:
+
+```
+ENABLE_MERCHANT=true
+```
+
+It is off by default, so set this on a site that uses the portal before updating the package there.
+
 ### Twig Filters
 
 Custom Twig filters can be added or modified by extending the `add_to_twig()` method.
